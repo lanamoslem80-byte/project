@@ -224,3 +224,28 @@ body {
     cursor: pointer;
     font-weight: bold;
 }
+/* التنسيق الافتراضي للكمبيوتر */
+.navbar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+/* التنسيق للهاتف (الشاشات الصغيرة) */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column; /* تصبح عمودية */
+        align-items: center;
+    }
+    
+    /* تصغير الخطوط أو الأحجام */
+    body {
+        font-size: 14px;
+    }
+    
+    /* جعل الصور لا تخرج عن الإطار */
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+}
