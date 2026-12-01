@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق المهام</title>
+    <!-- مكتبة الأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./6.css">
+</head>
+<body>
+
+    <!-- الحاوية الرئيسية -->
+    <div class="app-container">
+        <div class="todo-app">
+            <!-- رأس التطبيق -->
+            <div class="header">
+                <h1>مهامي</h1>
+                <button class="add-btn" id="addTaskBtn"><i class="fa-solid fa-plus"></i></button>
+            </div>
+
+            <!-- قائمة المهام -->
+            <div class="task-list" id="taskList">
+                <!-- سيتم إضافة المهام هنا بواسطة الجافاسكريبت -->
+            </div>
+        </div>
+    </div>
+
+    <!-- النافذة المنبثقة (لإضافة أو تعديل مهمة) -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <h2 id="modalTitle">إضافة مهمة جديدة</h2>
+            <input type="text" id="taskInput" placeholder="اكتب اسم المهمة هنا...">
+            <input type="date" id="dateInput">
+            <div class="modal-actions">
+                <button class="save-btn" id="saveBtn">حفظ</button>
+                <button class="cancel-btn" id="cancelBtn">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./6.js"></script>
+</body>
+</html>

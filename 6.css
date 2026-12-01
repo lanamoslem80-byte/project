@@ -1,0 +1,226 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+body {
+    background: linear-gradient(135deg, #7c88ef, #9b72e5);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    direction: rtl;
+}
+
+/* الحاوية البيضاء الرئيسية */
+.todo-app {
+    background-color: #ffffff;
+    width: 600px;
+    border-radius: 12px;
+    padding: 25px 30px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* رأس التطبيق (العنوان وزر الإضافة) */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    font-size: 22px;
+    color: #222;
+    font-weight: 700;
+}
+
+/* زر الإضافة (+) الأزرق الدائري */
+.add-btn {
+    background-color: #6c85f5;
+    color: white;
+    border: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s;
+}
+
+.add-btn:hover {
+    background-color: #556cd6;
+}
+
+/* قائمة المهام */
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* تصميم بطاقة المهمة الواحدة */
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f8f9fc; /* لون رمادي فاتح جداً */
+    padding: 12px 20px;
+    border-radius: 10px;
+    /* الخط الجانبي الملون على اليمين */
+    border-right: 4px solid #6c85f5; 
+    transition: all 0.3s ease;
+}
+
+/* تصميم المهمة عندما تكون مكتملة (الخلفية خضراء فاتحة والخط أخضر) */
+.task-item.completed {
+    background-color: #eef9f3; /* لون أخضر فاتح جداً مثل الصورة */
+    border-right-color: #2ecc71; /* الخط الجانبي يصبح أخضر */
+}
+
+/* نص المهمة */
+.task-title {
+    font-weight: 600;
+    color: #333;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.task-item.completed .task-title {
+    text-decoration: line-through;
+    color: #7a7a7a;
+}
+
+/* تاريخ المهمة */
+.task-date {
+    font-size: 11px;
+    color: #888;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* حاوية أزرار التحكم (تعديل، تحديد، حذف) */
+.task-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* تصميم الأزرار الدائرية الملونة */
+.action-btn {
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    color: white;
+    transition: opacity 0.2s;
+}
+
+.action-btn:hover {
+    opacity: 0.8;
+}
+
+/* زر التعديل (أزرق) */
+.btn-edit {
+    background-color: #3498db;
+}
+
+/* زر التأكيد/الإلغاء (أخضر أو أصفر) */
+.btn-check {
+    background-color: #2ecc71; /* أخضر افتراضي */
+}
+/* إذا كانت المهمة مكتملة، يصبح زر التأكيد أصفر (علامة X) مثل الصورة */
+.task-item.completed .btn-check {
+    background-color: #f1c40f; 
+}
+
+/* زر الحذف (أحمر) */
+.btn-delete {
+    background-color: #ff6b6b;
+}
+
+/* --- تنسيق النافذة المنبثقة (Modal) --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    z-index: 1000;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+}
+
+.modal h2 {
+    margin-bottom: 15px;
+    font-size: 18px;
+    color: #333;
+}
+
+.modal input {
+    width: 100%;
+    padding: 10px 15px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    font-family: inherit;
+}
+
+.modal input:focus {
+    border-color: #6c85f5;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+}
+.save-btn {
+    flex: 1;
+    padding: 10px;
+    background-color: #6c85f5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.cancel-btn {
+    flex: 1;
+    padding: 10px;
+    background-color: #eee;
+    color: #333;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
